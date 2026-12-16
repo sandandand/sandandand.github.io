@@ -45,6 +45,7 @@
       <li>Backup is optional. If you turn it on, your entries are stored in a private cloud database in the EU that only your account can open.</li>
       <li>The developer does not read your entries, and nobody sells, shares or uses them for ads.</li>
       <li>There are no ads, no trackers and no third-party analytics.</li>
+      <li>If you add friends, only the lines you tag them in are shared with them.</li>
       <li>You can delete your backup and your account from inside the app at any time.</li>
     </ul>
   </div>
@@ -71,6 +72,20 @@
   <h2>Feedback you send</h2>
   <p>If you send feedback from the app, we store your message, an optional contact detail you type in, your phone’s platform (iOS or Android) and the app version, so we can read and reply to it. Feedback can be sent without signing in.</p>
 
+  <h2>Friends</h2>
+  <p>ReMind lets you share some of your gratitude with friends. Friends needs the same sign-in as backup. It is off until you use it, and nothing is shared unless you choose to.</p>
+  <ul>
+    <li><strong>Adding friends:</strong> you can only become friends through an invite code that one of you shares with the other. There is no public directory and nobody can search for you.</li>
+    <li><strong>What friends see about you:</strong> your display name and the lines you tag them in. Never your email address. You can give a friend a private nickname that only you see.</li>
+    <li><strong>Tagged lines:</strong> when you tag friends in a line, that line and any photo attached to it are shared only with the friends tagged in it. Your other lines stay private.</li>
+    <li><strong>Hearts:</strong> if a friend hearts a line you shared, you can see that they did. If you hide a line someone shared with you, that is private and they are not told.</li>
+    <li><strong>Removing a friend:</strong> works both ways. Lines shared between you, and their photos, stop being shared and disappear for the other person. You keep your own lines and photos in your own journal. To reconnect, one of you needs to send a new invite, because old codes stop working.</li>
+  </ul>
+
+  <p><strong>Friend alerts:</strong> when you are tagged, ReMind sends you a notification that says who shared something with you, and you get one when someone hearts a line you shared. These notifications never contain the words of your lines. To deliver these, your phone’s push token is stored with your account, and notifications are sent through Expo’s push service and Apple (iPhone) or Google (Android). You can turn them off by turning off notifications for ReMind in your phone’s settings, which also stops your daily reminders.</p>
+
+  <p>Friends, tags, shared lines, their photos and hearts are stored with Supabase in Frankfurt (EU), the same as backups, and access rules let only the people involved see them. Deleting your account removes everything you shared and all your friendships.</p>
+
   <h2>Usage information</h2>
   <p>When you are signed in to backup, the app may record simple usage events, such as that a day was saved, with small numbers attached. These never contain the text of your entries or your photos, and they are used only to understand how the app is used and improve it.</p>
   <p>To deliver app updates, the app checks for new versions with Expo, our update service, which receives technical information such as the app version and platform. If you test ReMind through Apple TestFlight, Apple may share crash reports and feedback you choose to send, as described in Apple’s TestFlight terms.</p>
@@ -87,7 +102,7 @@
 
   <h2>Deleting your data</h2>
   <ul>
-    <li><strong>Delete your account:</strong> in ReMind, open Settings and tap “Delete my backup and account” in the backup section. This permanently removes your backed-up entries, photos, profile and sign-in details. Usage events are kept without any link to you, and the contact detail on any feedback you sent is removed.</li>
+    <li><strong>Delete your account:</strong> in ReMind, open Settings and tap “Delete my backup and account” in the backup section. This permanently removes your backed-up entries, photos, profile and sign-in details, plus your friendships and everything you shared with friends. Usage events are kept without any link to you, and the contact detail on any feedback you sent is removed.</li>
     <li><strong>Delete everything on your phone:</strong> delete all entries in Settings, or remove the app.</li>
     <li>You can also email us to ask for deletion and we will do it.</li>
   </ul>
