@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9URLZ3XG89.com.sandandand.remind"],
+        "components": [{ "/": "/invite/*", "comment": "Friend invites" }]
+      }
+    ]
+  }
+}
