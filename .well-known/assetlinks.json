@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sandandand.remind",
+      "sha256_cert_fingerprints": ["E2:D8:CA:F6:90:A1:4E:DD:C1:7E:1C:3D:A7:5C:86:66:0D:FD:8D:DB:A1:A7:37:3B:1B:3A:C1:36:DA:02:93:81"]
+    }
+  }
+]
