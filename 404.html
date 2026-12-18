@@ -16,6 +16,12 @@
     background: #F6F1FB; border: 1px dashed #B79CED; font: 600 1.5rem/1.2 ui-monospace, Menlo, monospace; letter-spacing: .12em; }
   a { color: #8a3aa8; }
   .small { font-size: .9rem; color: #6b5a80; margin-top: 18px; }
+  h2 { font-size: 1.05rem; margin: 22px 0 6px; color: #5a2d86; }
+  .btn { display: block; margin: 10px 0 4px; padding: 13px 16px; border-radius: 14px; text-decoration: none;
+    color: #fff; font-weight: 600; background: linear-gradient(90deg, #A8357F, #B547B3); }
+  .btn.alt { background: #3E2F4F; }
+  .steps { text-align: left; font-size: .92rem; margin: 6px 0 0; padding-left: 1.2em; }
+  .steps li { margin: 3px 0; }
 </style>
 </head>
 <body>
@@ -33,11 +39,19 @@
   document.title = "You're invited to ReMind";
   var card = document.getElementById('card');
   card.textContent = '';
-  var h = document.createElement('h1'); h.textContent = "You're invited to ReMind ♡";
-  var p = document.createElement('p'); p.textContent = 'Open ReMind, go to Settings → Friends and enter the code';
-  var c = document.createElement('div'); c.className = 'code'; c.textContent = code;
-  var s = document.createElement('p'); s.className = 'small'; s.textContent = "Don't have ReMind yet? Ask the friend who invited you how to join the beta.";
-  card.append(h, p, c, s);
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  var h = el('h1', '', "You're invited to ReMind \u2661");
+  var p = el('p', '', 'Your invite code:');
+  var c = el('div', 'code', code);
+  var p2 = el('p', 'small', 'Already have ReMind? Open it, go to Settings \u2192 Friends and enter this code.');
+  var h2 = el('h2', '', "Don't have ReMind yet?");
+  var p3 = el('p', 'small', 'Install it below, then enter the code in Settings \u2192 Friends. Keep this page or note the code, because it doesn\u2019t carry over through the install.');
+  var ios = el('a', 'btn', 'Get it on iPhone (TestFlight)'); ios.href = 'https://testflight.apple.com/join/EwXwrWj5';
+  var iosSteps = el('ol', 'steps');
+  ['Install Apple\u2019s TestFlight app from the App Store.', 'Tap the button above and accept the invite, then install ReMind.', 'Open ReMind, then close and reopen it once so it updates.'].forEach(function (t) { iosSteps.append(el('li', '', t)); });
+  var and = el('a', 'btn alt', 'Get it on Android'); and.href = 'https://expo.dev/artifacts/eas/Rgk1kwT4TJUBclGjCek8a4uzCG-Ckx1zNPi0xNxR2pc.apk';
+  var andNote = el('p', 'small', 'This downloads the app file. Open it and allow installing from your browser if your phone asks.');
+  card.append(h, p, c, p2, h2, p3, ios, iosSteps, and, andNote);
 })();
 </script>
 </body>
