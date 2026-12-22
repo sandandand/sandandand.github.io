@@ -110,7 +110,7 @@
       document.getElementById('t-' + x).setAttribute('aria-selected', x === id ? 'true' : 'false');
     });
   }
-  function fromHash() { var h = location.hash.slice(1); show(h === 'get' ? 'download' : h); }
+  function fromHash() { var h = location.hash.slice(1); show(h === 'get' ? 'download' : h); window.scrollTo(0, 0); }
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
