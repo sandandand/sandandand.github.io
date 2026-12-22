@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReMind: a little app for the good things in your day</title>
+<meta name="description" content="ReMind brings back what makes you happy, and helps you notice it more often.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: #3E2F4F;
+    font: 17px/1.6 "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(165deg, #382F9F 0, #6E2DA1 30%, #D58FB8 70%, #F7BF9A 100%); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 56px 20px 40px; }
+  .hero { color: #fff; text-align: center; margin-bottom: 28px; }
+  .hero h1 { margin: 0 0 14px; font-size: 2.6rem; letter-spacing: .01em; }
+  .hero p { margin: 0 auto 8px; max-width: 30em; font-size: 1.15rem; opacity: .95; }
+  .card { margin: 18px 0; padding: 26px 26px; border-radius: 22px;
+    background: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 10px 40px rgba(30,20,60,.15); }
+  h2 { margin: 0 0 10px; font-size: 1.25rem; color: #5a2d86; }
+  ul, ol { margin: 6px 0 0; padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  .note { font-size: .92rem; color: #6b5a80; }
+  .btn { display: block; text-align: center; margin: 14px 0 6px; padding: 14px 16px; border-radius: 14px; text-decoration: none;
+    color: #fff; font-weight: 700; background: linear-gradient(90deg, #A8357F, #B547B3); }
+  .btn.alt { background: #3E2F4F; }
+  .steps { font-size: .95rem; }
+  a { color: #8a3aa8; }
+  footer { text-align: center; color: #fff; font-size: .92rem; padding: 10px 0 30px; }
+  footer a { color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>ReMind &#9825;</h1>
+    <p>What made you smile last Tuesday? I can&rsquo;t remember either, so I made this app.</p>
+    <p>It brings back what makes you happy, and helps you notice it more often.</p>
+  </header>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ul>
+      <li>Once or a few times a day, a gentle prompt helps you notice the good things.</li>
+      <li>Reply right in the notification, or write in the app.</li>
+      <li>Later, a gentle &ldquo;Remember&hellip;&rdquo; brings your good things back, so they don&rsquo;t get lost.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Share a moment with a friend</h2>
+    <p>Tag a close friend in a line and they see just that line and its photos, nothing else. They can send back a heart.</p>
+    <p class="note">ReMind isn&rsquo;t social media. There&rsquo;s no feed, no followers, no comments and no like counts.</p>
+  </section>
+
+  <section class="card">
+    <h2>Private by design</h2>
+    <ul>
+      <li>Your entries live on your phone.</li>
+      <li>No ads, and your data is never sold.</li>
+      <li>No AI reads your entries.</li>
+      <li>Backup is optional and private to you.</li>
+    </ul>
+    <p class="note">Read the full <a href="/privacy/">privacy policy</a>.</p>
+  </section>
+
+  <section class="card" id="get">
+    <h2>Get ReMind (beta)</h2>
+    <a class="btn" href="https://testflight.apple.com/join/EwXwrWj5">Get it on iPhone (TestFlight)</a>
+    <ol class="steps">
+      <li>Install Apple&rsquo;s TestFlight app from the App Store.</li>
+      <li>Tap the button above and accept the invite, then install ReMind.</li>
+      <li>Open ReMind, then close and reopen it once so it updates.</li>
+    </ol>
+    <a class="btn alt" href="https://github.com/sandandand/sandandand.github.io/releases/download/android-build5/ReMind.apk">Get it on Android</a>
+    <p class="note">This downloads the app file. Open it and allow installing from your browser if your phone asks.</p>
+  </section>
+
+  <footer><a href="/privacy/">Privacy</a> &middot; <a href="mailto:hello@remind-me.app">hello@remind-me.app</a></footer>
+</div>
+</body>
+</html>
