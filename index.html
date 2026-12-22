@@ -26,6 +26,12 @@
   .btn.alt { background: #3E2F4F; }
   .steps { font-size: .95rem; }
   a { color: #8a3aa8; }
+  .tabs { display: flex; gap: 6px; justify-content: center; margin: 22px auto 0; padding: 5px; max-width: 360px;
+    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; }
+  .tabs a { flex: 1; text-align: center; padding: 8px 10px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .tabs a[aria-selected="true"] { background: #fff; color: #5a2d86; }
+  .panel[hidden] { display: none; }
+  .intro { margin: 0 0 4px; }
   footer { text-align: center; color: #fff; font-size: .92rem; padding: 10px 0 30px; }
   footer a { color: #fff; }
 </style>
@@ -34,49 +40,80 @@
 <div class="wrap">
   <header class="hero">
     <h1>ReMind &#9825;</h1>
-    <p>What made you smile last Tuesday? I can&rsquo;t remember either, so I made this app.</p>
-    <p>It brings back what makes you happy, and helps you notice it more often.</p>
+    <p>A little app for the good things in your day.</p>
+    <nav class="tabs" role="tablist">
+      <a href="#download" role="tab" id="t-download" aria-controls="download" aria-selected="true">Download</a>
+      <a href="#about" role="tab" id="t-about" aria-controls="about" aria-selected="false">About</a>
+      <a href="#privacy" role="tab" id="t-privacy" aria-controls="privacy" aria-selected="false">Privacy</a>
+    </nav>
   </header>
 
-  <section class="card">
-    <h2>How it works</h2>
-    <ul>
-      <li>Once or a few times a day, a gentle prompt helps you notice the good things.</li>
-      <li>Reply right in the notification, or write in the app.</li>
-      <li>Later, a gentle &ldquo;Remember&hellip;&rdquo; brings your good things back, so they don&rsquo;t get lost.</li>
-    </ul>
-  </section>
+  <div class="panel" id="download" role="tabpanel" aria-labelledby="t-download">
+    <section class="card">
+      <h2>Get ReMind (beta)</h2>
+      <p class="intro note">Pick your phone:</p>
+      <a class="btn" href="https://testflight.apple.com/join/EwXwrWj5">Get it on iPhone (TestFlight)</a>
+      <a class="btn alt" href="https://github.com/sandandand/sandandand.github.io/releases/download/android-build5/ReMind.apk">Get it on Android</a>
+    </section>
+    <section class="card">
+      <h2>On iPhone</h2>
+      <ol class="steps">
+        <li>Install Apple&rsquo;s TestFlight app from the App Store.</li>
+        <li>Tap the iPhone button above and accept the invite, then install ReMind.</li>
+        <li>Open ReMind, then close and reopen it once so it updates.</li>
+      </ol>
+      <h2 style="margin-top:18px">On Android</h2>
+      <p class="note">The Android button downloads the app file. Open it and allow installing from your browser if your phone asks.</p>
+    </section>
+  </div>
 
-  <section class="card">
-    <h2>Share a moment with a friend</h2>
-    <p>Tag a close friend in a line and they see just that line and its photos, nothing else. They can send back a heart.</p>
-    <p class="note">ReMind isn&rsquo;t social media. There&rsquo;s no feed, no followers, no comments and no like counts.</p>
-  </section>
+  <div class="panel" id="about" role="tabpanel" aria-labelledby="t-about" hidden>
+    <section class="card">
+      <p>What made you smile last Tuesday? I can&rsquo;t remember either, so I made this app.</p>
+      <p>It brings back what makes you happy, and helps you notice it more often.</p>
+      <h2>How it works</h2>
+      <ul>
+        <li>Once or a few times a day, a gentle prompt helps you notice the good things.</li>
+        <li>Reply right in the notification, or write in the app.</li>
+        <li>Later, a gentle &ldquo;Remember&hellip;&rdquo; brings your good things back, so they don&rsquo;t get lost.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Share a moment with a friend</h2>
+      <p>Tag a close friend in a line and they see just that line and its photos, nothing else. They can send back a heart.</p>
+      <p class="note">ReMind isn&rsquo;t social media. There&rsquo;s no feed, no followers, no comments and no like counts.</p>
+    </section>
+  </div>
 
-  <section class="card">
-    <h2>Private by design</h2>
-    <ul>
-      <li>Your entries live on your phone.</li>
-      <li>No ads, and your data is never sold.</li>
-      <li>No AI reads your entries.</li>
-      <li>Backup is optional and private to you.</li>
-    </ul>
-    <p class="note">Read the full <a href="/privacy/">privacy policy</a>.</p>
-  </section>
-
-  <section class="card" id="get">
-    <h2>Get ReMind (beta)</h2>
-    <a class="btn" href="https://testflight.apple.com/join/EwXwrWj5">Get it on iPhone (TestFlight)</a>
-    <ol class="steps">
-      <li>Install Apple&rsquo;s TestFlight app from the App Store.</li>
-      <li>Tap the button above and accept the invite, then install ReMind.</li>
-      <li>Open ReMind, then close and reopen it once so it updates.</li>
-    </ol>
-    <a class="btn alt" href="https://github.com/sandandand/sandandand.github.io/releases/download/android-build5/ReMind.apk">Get it on Android</a>
-    <p class="note">This downloads the app file. Open it and allow installing from your browser if your phone asks.</p>
-  </section>
+  <div class="panel" id="privacy" role="tabpanel" aria-labelledby="t-privacy" hidden>
+    <section class="card">
+      <h2>Private by design</h2>
+      <ul>
+        <li>Your entries live on your phone.</li>
+        <li>No ads, and your data is never sold.</li>
+        <li>No AI reads your entries.</li>
+        <li>Backup is optional and private to you.</li>
+      </ul>
+      <p class="note">Read the full <a href="/privacy/">privacy policy</a>.</p>
+    </section>
+  </div>
 
   <footer><a href="/privacy/">Privacy</a> &middot; <a href="mailto:hello@remind-me.app">hello@remind-me.app</a></footer>
 </div>
+<script>
+(function () {
+  var ids = ['download', 'about', 'privacy'];
+  function show(id) {
+    if (ids.indexOf(id) < 0) id = 'download';
+    ids.forEach(function (x) {
+      document.getElementById(x).hidden = x !== id;
+      document.getElementById('t-' + x).setAttribute('aria-selected', x === id ? 'true' : 'false');
+    });
+  }
+  function fromHash() { var h = location.hash.slice(1); show(h === 'get' ? 'download' : h); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 </body>
 </html>
