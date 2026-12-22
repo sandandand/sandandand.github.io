@@ -27,12 +27,21 @@
   .btn.alt { background: #3E2F4F; }
   .steps { font-size: .95rem; }
   a { color: #8a3aa8; }
-  .tabs { display: flex; gap: 6px; justify-content: center; margin: 22px auto 0; padding: 5px; max-width: 360px;
+  .tabs { display: flex; gap: 6px; justify-content: center; margin: 22px auto 0; padding: 5px; max-width: 440px;
     background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; }
-  .tabs a { flex: 1; text-align: center; padding: 8px 10px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .tabs a { flex: 1; text-align: center; padding: 8px 6px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; }
   .tabs a[aria-selected="true"] { background: #fff; color: #5a2d86; }
   .panel[hidden] { display: none; }
   .intro { margin: 0 0 4px; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  textarea, input[type=email] { width: 100%; font: inherit; color: inherit; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid #d9c9f2; background: rgba(255,255,255,.9); }
+  textarea { min-height: 140px; resize: vertical; }
+  textarea:focus, input:focus { outline: 2px solid #B79CED; outline-offset: 1px; }
+  button.btn { width: 100%; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  button.btn:disabled { opacity: .6; cursor: default; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .status { min-height: 1.4em; margin: 8px 0 0; font-weight: 600; }
   footer { text-align: center; color: #fff; font-size: .92rem; padding: 10px 0 30px; }
   footer a { color: #fff; }
 </style>
@@ -46,6 +55,7 @@
       <a href="#download" role="tab" id="t-download" aria-controls="download" aria-selected="true">Download</a>
       <a href="#about" role="tab" id="t-about" aria-controls="about" aria-selected="false">About</a>
       <a href="#privacy" role="tab" id="t-privacy" aria-controls="privacy" aria-selected="false">Privacy</a>
+      <a href="#contact" role="tab" id="t-contact" aria-controls="contact" aria-selected="false">Contact</a>
     </nav>
   </header>
 
@@ -133,7 +143,7 @@
       <h2>What we do collect</h2>
       <ul>
         <li>If you&rsquo;re signed in to backup, the app notes the time of your first open each day, so we can see how many people use ReMind. Never what you write.</li>
-        <li>Feedback you send from &ldquo;Write to us&rdquo;, so we can read and reply.</li>
+        <li>Feedback you send from &ldquo;Write to us&rdquo; in the app or the contact form here, so we can read and reply.</li>
         <li>Basic app version info when the app checks for updates.</li>
       </ul>
       <p class="note">No ads, no trackers and no third-party analytics.</p>
@@ -148,11 +158,28 @@
     </section>
   </div>
 
+  <div class="panel" id="contact" role="tabpanel" aria-labelledby="t-contact" hidden>
+    <section class="card">
+      <h2>Contact us</h2>
+      <p>Found a bug, have an idea, or just want to say hi? We read everything.</p>
+      <form id="fb" novalidate>
+        <label for="fb-msg">Your message</label>
+        <textarea id="fb-msg" name="message" maxlength="4000" required></textarea>
+        <label for="fb-contact">Your email <span class="note">(optional, if you&rsquo;d like a reply)</span></label>
+        <input id="fb-contact" name="contact" type="email" maxlength="200" autocomplete="email">
+        <div class="hp" aria-hidden="true"><label for="fb-web">Leave this empty</label><input id="fb-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit" id="fb-send">Send</button>
+        <p class="status" id="fb-status" role="status"></p>
+      </form>
+      <p class="note">You can also email <a href="mailto:hello@remind-me.app">hello@remind-me.app</a>. See the <a href="/privacy/">privacy policy</a> for how we handle messages.</p>
+    </section>
+  </div>
+
   <footer><a href="/privacy/">Privacy</a> &middot; <a href="mailto:hello@remind-me.app">hello@remind-me.app</a></footer>
 </div>
 <script>
 (function () {
-  var ids = ['download', 'about', 'privacy'];
+  var ids = ['download', 'about', 'privacy', 'contact'];
   function show(id) {
     if (ids.indexOf(id) < 0) id = 'download';
     ids.forEach(function (x) {
@@ -163,6 +190,33 @@
   function fromHash() { var h = location.hash.slice(1); show(h === 'get' ? 'download' : h); window.scrollTo(0, 0); }
   window.addEventListener('hashchange', fromHash);
   fromHash();
+})();
+</script>
+<script>
+(function () {
+  var form = document.getElementById('fb'), status = document.getElementById('fb-status'), btn = document.getElementById('fb-send');
+  var opened = Date.now();
+  function say(t, ok) { status.textContent = t; status.style.color = ok ? '#2f7a4f' : '#a3324f'; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = form.message.value.trim(), contact = form.contact.value.trim();
+    if (form.website.value) { say('Thank you! Your message was sent.', true); form.reset(); return; }
+    if (msg.length < 3) { say('Please write a little more first.'); return; }
+    if (Date.now() - opened < 3000) { say('Please wait a moment and try again.'); return; }
+    if (localStorage.getItem('fbLast') && Date.now() - +localStorage.getItem('fbLast') < 60000) { say('Thanks! Please wait a minute before sending another.'); return; }
+    btn.disabled = true; say('Sending\u2026', true);
+    fetch('https://ffgybxfoagyigmiftola.supabase.co/rest/v1/feedback', {
+      method: 'POST',
+      headers: { 'apikey': 'sb_publishable_E4YEHPfjPEd99dJBe185xw__844A0L7', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ message: msg.slice(0, 4000), contact: contact ? contact.slice(0, 200) : null, platform: 'web', app_version: 'website' })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      localStorage.setItem('fbLast', String(Date.now()));
+      form.reset(); say('Thank you! Your message was sent.', true);
+    }).catch(function () {
+      say('Sorry, that didn\u2019t send. Please email hello@remind-me.app instead.');
+    }).then(function () { btn.disabled = false; });
+  });
 })();
 </script>
 </body>
