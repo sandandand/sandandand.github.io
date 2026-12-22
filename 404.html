@@ -43,9 +43,9 @@
   var h = el('h1', '', "You're invited to ReMind \u2661");
   var p = el('p', '', 'Your invite code:');
   var c = el('div', 'code', code);
-  var p2 = el('p', 'small', 'Already have ReMind? Open it, go to Settings \u2192 Friends and enter this code.');
+  var p2 = el('p', 'small', 'Already have ReMind? Open it, go to the Friends tab and enter this code.');
   var h2 = el('h2', '', "Don't have ReMind yet?");
-  var p3 = el('p', 'small', 'Install it below, then enter the code in Settings \u2192 Friends. Keep this page or note the code, because it doesn\u2019t carry over through the install.');
+  var p3 = el('p', 'small', 'Install it below, then enter the code in the Friends tab. Keep this page or note the code, because it doesn\u2019t carry over through the install.');
   var ios = el('a', 'btn', 'Get it on iPhone (TestFlight)'); ios.href = 'https://testflight.apple.com/join/EwXwrWj5';
   var iosSteps = el('ol', 'steps');
   ['Install Apple\u2019s TestFlight app from the App Store.', 'Tap the button above and accept the invite, then install ReMind.', 'Open ReMind, then close and reopen it once so it updates.'].forEach(function (t) { iosSteps.append(el('li', '', t)); });
