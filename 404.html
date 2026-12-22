@@ -49,7 +49,7 @@
   var ios = el('a', 'btn', 'Get it on iPhone (TestFlight)'); ios.href = 'https://testflight.apple.com/join/EwXwrWj5';
   var iosSteps = el('ol', 'steps');
   ['Install Apple\u2019s TestFlight app from the App Store.', 'Tap the button above and accept the invite, then install ReMind.', 'Open ReMind, then close and reopen it once so it updates.'].forEach(function (t) { iosSteps.append(el('li', '', t)); });
-  var and = el('a', 'btn alt', 'Get it on Android'); and.href = 'https://expo.dev/artifacts/eas/_L-g4DukVlkMNLDhPSEASHLxkGWDiM03BjrbcyP8oeU.apk';
+  var and = el('a', 'btn alt', 'Get it on Android'); and.href = 'https://github.com/sandandand/sandandand.github.io/releases/download/android-build5/ReMind.apk';
   var andNote = el('p', 'small', 'This downloads the app file. Open it and allow installing from your browser if your phone asks.');
   card.append(h, p, c, p2, h2, p3, ios, iosSteps, and, andNote);
 })();
